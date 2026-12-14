@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =====================================================================
+         SEO & SEARCH ENGINE DISCOVERABILITY
+         Optimized so searches for "Nkwantabisa Kwame Joseph",
+         "Nkwantabisa Joseph", or "Nkwantaisa Joseph" index your portfolio.
+    ====================================================================== -->
+    <title>Nkwantabisa Kwame Joseph | Android Developer & IT Support Officer</title>
+    <meta name="description" content="Official portfolio of Nkwantabisa Kwame Joseph (Nkwantabisa Joseph), Android Developer, creator of Quanbis: Ghana Computing App, E-Commerce Website Manager, and IT Support Officer at Victor Electronics in Ghana.">
+    <meta name="keywords" content="Nkwantabisa Kwame Joseph, Nkwantabisa Joseph, Nkwantaisa Joseph, Quanbis Computing App, Quanbis Labs, Android Developer Ghana, Jetpack Compose, Victor Electronics Ghana, IT Support Officer">
+    <meta name="author" content="Nkwantabisa Kwame Joseph">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Nkwantabisa Kwame Joseph — Android Developer & IT Support Officer">
+    <meta property="og:description" content="Creator of Quanbis: Ghana Computing App (700+ installs). Android Development (Kotlin & Jetpack Compose), E-Commerce Website Management, and IT Support at Victor Electronics.">
+    <meta property="profile:first_name" content="Nkwantabisa">
+    <meta property="profile:last_name" content="Joseph">
+
+    <!-- Schema.org JSON-LD Structured Data (Helps Google connect your name variants & work) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nkwantabisa Kwame Joseph",
+      "alternateName": [
+        "Nkwantabisa Joseph",
+        "Nkwantaisa Joseph"
+      ],
+      "jobTitle": [
+        "Android Developer",
+        "IT Support Officer",
+        "E-Commerce Website Manager"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Victor Electronics",
+        "url": "https://victorelectronicsgh.com"
+      },
+      "founder": {
+        "@type": "Organization",
+        "name": "Quanbis Labs"
+      },
+      "knowsAbout": [
+        "Android Development",
+        "Kotlin",
+        "Jetpack Compose",
+        "E-Commerce Website Management",
+        "WordPress",
+        "WooCommerce",
+        "Linux",
+        "Command Line Interface",
+        "IT Support"
+      ],
+      "nationality": {
+        "@type": "Country",
+        "name": "Ghana"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN (Available if you want to experiment with utility classes later) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter (Clean UI) & JetBrains Mono (Code/Badges) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- =====================================================================
+         CUSTOM CSS VARIABLES & TWEAKABLE STYLES
+         TIP: To move this into an external file later:
+         1. Copy everything inside <style>...</style> into a new file named "style.css"
+         2. Delete the <style> block here and uncomment the <link> tag right below:
+         <link rel="stylesheet" href="style.css">
+    ====================================================================== -->
+    <style>
+        /* 1. DESIGN TOKENS (Edit colors, fonts & spacing in one place) */
+        :root {
+            --bg-page: #f8fafc;          /* Soft neutral background */
+            --bg-surface: #ffffff;       /* Clean white card surface */
+            --bg-subtle: #f1f5f9;        /* Light gray pill/tag background */
+            --text-primary: #0f172a;     /* Deep slate for headings */
+            --text-secondary: #475569;   /* Muted slate for body text */
+            --text-muted: #64748b;       /* Subtle captions */
+            --border-light: #e2e8f0;     /* Thin neutral border */
+            --accent-green: #16a34a;     /* Light green brand accent */
+            --accent-green-soft: #f0fdf4;/* Very soft green tint */
+            --accent-green-border: #bbf7d0;
+            --radius-card: 16px;
+            --radius-pill: 9999px;
+            --max-width: 960px;
+        }
+
+        /* 2. BASE TYPOGRAPHY & LAYOUT */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Compose Equivalent: Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) */
+        .container-box {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* 3. TOP NAVIGATION BAR (Compose: TopAppBar) */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 1rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* 4. CARDS & SURFACES (Compose: Surface / Card) */
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .surface-card:hover {
+            border-color: #cbd5e1;
+        }
+
+        /* 5. BADGES & TAGS */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--accent-green-soft);
+            border: 1px solid var(--accent-green-border);
+            color: #15803d;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 0.28rem 0.7rem;
+            border-radius: 8px;
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid var(--border-light);
+        }
+
+        /* 6. BUTTONS */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--text-primary);
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-green);
+            background-color: var(--accent-green-soft);
+        }
+
+        /* 7. HERO PORTRAIT & PHOTO GALLERY FRAMES */
+        .portrait-frame {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 4 / 5;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-surface);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portrait-frame img,
+        .gallery-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-photo {
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-subtle);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 8. SECTION HEADERS */
+        .section-block {
+            padding: 3.5rem 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-green);
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+        }
+
+        /* 9. TOAST NOTIFICATION (Replaces alert()) */
+        .toast-banner {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            padding: 0.75rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 50;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                gap: 0.85rem;
+            }
+            .nav-links a.hide-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Feedback Message -->
+    <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         TOP APP BAR (Compose: TopAppBar)
+    ====================================================================== -->
+    <header class="top-bar">
+        <div class="container-box nav-row">
+            <a href="#" class="brand-link">
+                <span class="brand-dot"></span>
+                <span>Nkwantabisa Kwame Joseph</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#story">My Story</a>
+                <a href="#work">Work</a>
+                <a href="#skills" class="hide-mobile">Skills</a>
+                <a href="#photos" class="hide-mobile">Photos</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             HERO SECTION (Compose: Row with Column for bio + Box for portrait)
+        ====================================================================== -->
+        <section class="py-12 sm:py-16">
+            <div class="container-box">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+
+                    <!-- Left Column: Name, Roles & Summary -->
+                    <div class="md:col-span-8 space-y-5">
+                        <div class="status-pill">
+                            <span class="w-2 h-2 rounded-full bg-green-600"></span>
+                            <span>Quanbis Labs • Ghana</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-tight">
+                            Nkwantabisa Kwame Joseph
+                        </h1>
+
+                        <p class="text-base sm:text-lg font-medium text-slate-700">
+                            Android Developer <span class="text-slate-300 mx-1">•</span>
+                            E-Commerce Website Manager <span class="text-slate-300 mx-1">•</span>
+                            IT Support Officer at Victor Electronics
+                        </p>
+
+                        <p class="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            I build practical, offline-first Android applications using Kotlin and Jetpack Compose—including
+                            <strong class="text-slate-900 font-semibold">Quanbis: Ghana Computing App</strong> (700+ installs).
+                            Alongside mobile development, I manage the product catalog and storefront health for
+                            <a href="https://victorelectronicsgh.com" target="_blank" rel="noopener noreferrer" class="text-green-700 font-medium underline underline-offset-4 hover:text-green-800">Victor Electronics</a>
+                            and handle day-to-day IT support, Linux environments, and system diagnostics.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#work" class="btn-primary">View My Work</a>
+                            <a href="#story" class="btn-outline">Read My Story</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Portrait Photo Frame -->
+                    <!-- HOW TO ADD YOUR PHOTO:
+                         1. Create a folder named "images" next to this index.html file.
+                         2. Save your portrait photo as "images/portrait.jpg".
+                         3. Until you add it, a clean placeholder card shows automatically. -->
+                    <div class="md:col-span-4 flex md:justify-end">
+                        <figure class="portrait-frame shadow-sm m-0">
+                            <img
+                                src="images/portrait.jpg"
+                                alt="Portrait of Nkwantabisa Kwame Joseph"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23f1f5f9%22/><circle cx=%22200%22 cy=%22180%22 r=%2258%22 fill=%22%23cbd5e1%22/><path d=%22M105 395 C105 315 295 315 295 395%22 fill=%22%23cbd5e1%22/><text x=%22200%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%2364748b%22 text-anchor=%22middle%22>Add images/portrait.jpg</text></svg>';"
+                            >
+                        </figure>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MY STORY SECTION (Authentic narrative for search & visitors)
+        ====================================================================== -->
+        <section id="story" class="section-block bg-white">
+            <div class="container-box">
+                <div class="max-w-3xl">
+                    <div class="section-eyebrow">Background</div>
+                    <h2 class="section-title">My Story</h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Nkwantabisa Kwame Joseph — also known as Nkwantabisa Joseph
+                    </p>
+
+                    <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            My path into technology started with curiosity about how everyday tools work under the hood—from
+                            troubleshooting computers and learning my way around the Linux command line to building software
+                            that solves real local problems in Ghana.
+                        </p>
+                        <p>
+                            While observing how Junior High School students studied Computing, I noticed a recurring barrier:
+                            many students lacked consistent internet access at home or structured, mobile-friendly revision
+                            materials aligned with the Ghanaian curriculum. Teaching myself <strong class="text-slate-900 font-semibold">Kotlin</strong> and
+                            <strong class="text-slate-900 font-semibold">Jetpack Compose</strong>, I founded <strong class="text-slate-900 font-semibold">Quanbis Labs</strong> and built
+                            <strong class="text-slate-900 font-semibold">Quanbis: Ghana Computing App</strong>—an offline-first Android app complete with
+                            topic notes, interactive quizzes, and built-in Text-to-Speech (TTS) audio reading so students can study
+                            anytime without needing mobile data. Seeing the app grow past <strong class="text-slate-900 font-semibold">700+ installs</strong> confirmed how
+                            impactful simple, reliable software can be.
+                        </p>
+                        <p>
+                            Alongside building Android software, I serve as the <strong class="text-slate-900 font-semibold">IT Support Officer</strong> and
+                            <strong class="text-slate-900 font-semibold">E-Commerce Website Manager</strong> at <strong class="text-slate-900 font-semibold">Victor Electronics</strong>
+                            (<span class="mono text-xs text-slate-700">victorelectronicsgh.com</span>). There, I keep daily office IT systems running smoothly,
+                            diagnose hardware and network issues, and maintain the online storefront—updating product listings,
+                            standardizing product visuals, and keeping the catalog accurate and fast for customers across Ghana.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SELECTED WORK & EXPERIENCE (Compose: Column of Cards)
+        ====================================================================== -->
+        <section id="work" class="section-block">
+            <div class="container-box">
+                <div class="section-eyebrow">Projects & Roles</div>
+                <h2 class="section-title">Selected Work</h2>
+                <p class="text-sm text-slate-600 mb-8">Key software I have built and commercial systems I manage.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Card 1: Quanbis Computing App -->
+                    <article class="surface-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="status-pill">Android App • 700+ Installs</span>
+                                <span class="mono text-xs text-slate-400">Quanbis Labs</span>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">
+                                Quanbis: Ghana Computing App
+                            </h3>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Creator and sole developer of an offline-first educational Android app built for Ghanaian JHS students.
+                                Features structured computing lessons, interactive self-assessment quizzes, and native Android
+                                Text-to-Speech (TTS) audio narration that works 100% without internet access.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                            <span class="skill-tag">Kotlin</span>
+                            <span class="skill-tag">Jetpack Compose</span>
+                            <span class="skill-tag">Android TTS</span>
+                            <span class="skill-tag">Offline-First</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Victor Electronics -->
+                    <article class="surface-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="status-pill">IT & E-Commerce</span>
+                                <a href="https://victorelectronicsgh.com" target="_blank" rel="noopener noreferrer" class="mono text-xs text-green-700 hover:underline">
+                                    victorelectronicsgh.com ↗
+                                </a>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">
+                                IT Support Officer & E-Commerce Manager — Victor Electronics
+                            </h3>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Manage daily e-commerce website operations, including product catalog updates, pricing accuracy,
+                                and optimizing product photography (WebP formatting) for fast page loads. Provide frontline IT
+                                support, workstation troubleshooting, and system maintenance for retail operations.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                            <span class="skill-tag">E-Commerce Management</span>
+                            <span class="skill-tag">WordPress / WooCommerce</span>
+                            <span class="skill-tag">IT Support</span>
+                            <span class="skill-tag">Hardware & Network</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             CORE SKILLS (Compose: LazyVerticalGrid / 3-Column Row)
+        ====================================================================== -->
+        <section id="skills" class="section-block bg-white">
+            <div class="container-box">
+                <div class="section-eyebrow">Capabilities</div>
+                <h2 class="section-title">Core Skills</h2>
+                <p class="text-sm text-slate-600 mb-8">Focused tools and systems I work with every day.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Skill Pillar 1 -->
+                    <div class="surface-card">
+                        <h3 class="text-base font-bold text-slate-900 mb-2">Android Development</h3>
+                        <p class="text-xs text-slate-500 mb-4">Building clean, responsive, offline-capable native apps.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>Kotlin & Android SDK</li>
+                            <li>Jetpack Compose UI & State</li>
+                            <li>Android Text-to-Speech (TTS)</li>
+                            <li>Local Storage & Offline Data</li>
+                            <li>Google Play App Publishing</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Pillar 2 -->
+                    <div class="surface-card">
+                        <h3 class="text-base font-bold text-slate-900 mb-2">E-Commerce Website Management</h3>
+                        <p class="text-xs text-slate-500 mb-4">Keeping online retail catalogs accurate, fast, and organized.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>WordPress & WooCommerce Admin</li>
+                            <li>Product Listing & Inventory Updates</li>
+                            <li>Product Image Optimization (WebP)</li>
+                            <li>HTML, CSS & JavaScript Fundamentals</li>
+                            <li>Storefront Content & UX Maintenance</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Pillar 3 -->
+                    <div class="surface-card">
+                        <h3 class="text-base font-bold text-slate-900 mb-2">IT Support, Linux & CLI</h3>
+                        <p class="text-xs text-slate-500 mb-4">Reliable technical support and command-line workflows.</p>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                            <li>IT Support & Diagnostics (Victor Electronics)</li>
+                            <li>Linux Desktop & Server Environments</li>
+                            <li>Bash / Command-Line Interface (CLI)</li>
+                            <li>Git & GitHub Version Control</li>
+                            <li>Workstation & Network Troubleshooting</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PHOTOS SECTION (Drop your own photos into the "images/" folder)
+        ====================================================================== -->
+        <section id="photos" class="section-block">
+            <div class="container-box">
+                <div class="section-eyebrow">Gallery</div>
+                <h2 class="section-title">Photos</h2>
+                <p class="text-sm text-slate-600 mb-8">
+                    A few snapshots from my workspace and projects.
+                </p>
+
+                <!-- HOW TO ADD YOUR PHOTOS:
+                     Place your JPG/PNG/WebP photos inside an "images/" folder next to index.html:
+                     - images/photo-1.jpg
+                     - images/photo-2.jpg
+                     - images/photo-3.jpg
+                     You can also edit the <figcaption> text below each photo anytime. -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+                    <!-- Photo 1 -->
+                    <figure class="surface-card p-3 m-0">
+                        <div class="gallery-photo mb-3">
+                            <img
+                                src="images/photo-1.jpg"
+                                alt="Nkwantabisa Kwame Joseph"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23f1f5f9%22/><text x=%22200%22 y=%22145%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23475569%22 text-anchor=%22middle%22>Photo 1</text><text x=%22200%22 y=%22168%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%2364748b%22 text-anchor=%22middle%22>images/photo-1.jpg</text></svg>';"
+                            >
+                        </div>
+                        <figcaption class="text-xs text-slate-600 font-medium px-1">
+                            Nkwantabisa Kwame Joseph
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 2 -->
+                    <figure class="surface-card p-3 m-0">
+                        <div class="gallery-photo mb-3">
+                            <img
+                                src="images/photo-2.jpg"
+                                alt="Nkwantabisa Kwame Joseph working on Android development"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23f1f5f9%22/><text x=%22200%22 y=%22145%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23475569%22 text-anchor=%22middle%22>Photo 2</text><text x=%22200%22 y=%22168%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%2364748b%22 text-anchor=%22middle%22>images/photo-2.jpg</text></svg>';"
+                            >
+                        </div>
+                        <figcaption class="text-xs text-slate-600 font-medium px-1">
+                            Building Quanbis: Ghana Computing App
+                        </figcaption>
+                    </figure>
+
+                    <!-- Photo 3 -->
+                    <figure class="surface-card p-3 m-0">
+                        <div class="gallery-photo mb-3">
+                            <img
+                                src="images/photo-3.jpg"
+                                alt="Nkwantabisa Kwame Joseph IT Support and E-Commerce"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23f1f5f9%22/><text x=%22200%22 y=%22145%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23475569%22 text-anchor=%22middle%22>Photo 3</text><text x=%22200%22 y=%22168%22 font-family=%22monospace%22 font-size=%2212%22 fill=%22%2364748b%22 text-anchor=%22middle%22>images/photo-3.jpg</text></svg>';"
+                            >
+                        </div>
+                        <figcaption class="text-xs text-slate-600 font-medium px-1">
+                            IT Support & E-Commerce Operations
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             CONTACT SECTION
+        ====================================================================== -->
+        <section id="contact" class="section-block bg-white">
+            <div class="container-box">
+                <div class="surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <div class="section-eyebrow">Contact</div>
+                        <h2 class="section-title">Get in Touch</h2>
+                        <p class="text-sm text-slate-600 max-w-lg">
+                            Reach out regarding Android development, Quanbis: Ghana Computing App, e-commerce website management, or IT support opportunities.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <!-- Replace with your preferred email address anytime -->
+                        <span id="email-address" class="mono text-sm px-3.5 py-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800">
+                            hello@quanbislabs.com
+                        </span>
+                        <button type="button" onclick="copyEmail()" class="btn-primary">
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="py-8 border-t border-slate-200 text-xs text-slate-500">
+        <div class="container-box flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                © <span id="year"></span> <strong>Nkwantabisa Kwame Joseph</strong> (Nkwantabisa Joseph) • Quanbis Labs
+            </div>
+            <div>
+                Ghana
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC
+         TIP: To move this into an external file later:
+         1. Copy everything inside <script>...</script> into "script.js"
+         2. Replace this block with: <script src="script.js"></script>
+    ====================================================================== -->
+    <script>
+        // Automatically set current copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Show subtle bottom-right notification banner
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        // Copy email address to clipboard cleanly
+        function copyEmail() {
+            const emailText = document.getElementById('email-address').textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Copied ' + emailText);
+            } catch (err) {
+                showToast('Email: ' + emailText);
+            }
+
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
